@@ -1,0 +1,25 @@
+{
+  "version": 3,
+  "config": {"prompts": ["PRIVATE_PROMPT"]},
+  "results": {
+    "version": 3,
+    "stats": {"successes": 1, "failures": 1, "errors": 1},
+    "results": [
+      {
+        "testIdx": 0, "promptIdx": 0, "success": true, "failureReason": 0, "score": 1,
+        "response": {"output": "PRIVATE_PASS"},
+        "testCase": {"description": "grounded answer"},
+        "gradingResult": {"pass": true, "componentResults": [{"pass": true, "score": 1, "assertion": {"type": "equals", "value": "PRIVATE_EXPECTATION"}}]}
+      },
+      {
+        "testIdx": 1, "promptIdx": 0, "success": false, "failureReason": 1, "score": 0, "latencyMs": 127,
+        "response": {"output": "PRIVATE_FAIL"}, "error": "PRIVATE_REASON",
+        "gradingResult": {"pass": false, "componentResults": [{"pass": false, "score": 0, "reason": "PRIVATE_DETAIL", "assertion": {"type": "contains"}}]}
+      },
+      {
+        "testIdx": 2, "promptIdx": 0, "success": false, "failureReason": 2, "score": 0,
+        "error": "PRIVATE_PROVIDER_ERROR"
+      }
+    ]
+  }
+}

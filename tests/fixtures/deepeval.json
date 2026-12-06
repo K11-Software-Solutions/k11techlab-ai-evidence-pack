@@ -1,0 +1,34 @@
+{
+  "testCases": [
+    {
+      "name": "refund threshold",
+      "input": "PRIVATE_INPUT",
+      "actualOutput": "PRIVATE_ANSWER",
+      "success": false,
+      "metricsData": [
+        {"name": "Exact match", "success": false, "score": 0.5, "threshold": 0.8, "reason": "PRIVATE_REASON"}
+      ]
+    },
+    {
+      "name": "unavailable judge",
+      "success": false,
+      "metricsData": [{"name": "Judge", "error": "PRIVATE_ERROR", "threshold": 0.7}]
+    },
+    {
+      "name": "unscored answer",
+      "metricsData": []
+    }
+  ],
+  "conversationalTestCases": [
+    {
+      "name": "multi-turn <script>case</script>",
+      "turns": [{"role": "user", "content": "PRIVATE_TURN"}],
+      "success": true,
+      "metricsData": [
+        {"name": "Grounding <b>test</b>", "success": true, "score": 1, "threshold": 0.8},
+        {"name": "Optional metric", "flaky": true, "error": "PRIVATE_OPTIONAL_ERROR"}
+      ],
+      "trace": {"id": "PRIVATE_TRACE"}
+    }
+  ]
+}

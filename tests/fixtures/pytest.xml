@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+  <testsuite name="pytest" errors="1" failures="1" skipped="1" tests="4">
+    <testcase classname="test_chatbot" name="test_grounded" time="0.002"/>
+    <testcase classname="test_chatbot" name="test_unsupported_claim" time="0.031">
+      <failure message="PRIVATE_ASSERTION">PRIVATE_TRACEBACK</failure>
+      <system-out>PRIVATE_CAPTURE</system-out>
+      <properties><property name="prompt" value="PRIVATE_PROPERTY"/></properties>
+    </testcase>
+    <testcase classname="test_chatbot" name="test_provider_timeout" time="0.020">
+      <error message="PRIVATE_SETUP">PRIVATE_SETUP_TRACE</error>
+    </testcase>
+    <testcase classname="test_chatbot" name="test_skipped" time="0.000">
+      <skipped type="pytest.skip" message="PRIVATE_SKIP_REASON"/>
+    </testcase>
+  </testsuite>
+</testsuites>

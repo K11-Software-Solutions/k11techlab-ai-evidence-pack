@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "source": {
+    "evaluator": "pytest",
+    "schema_version": null,
+    "report_sha256": "fb4e5e7ca2a97ae031d388848dbb2dff5cdf20383054fbffff87eb796a12ec57",
+    "mode": "pytest_junit",
+    "scope": "imported_run",
+    "fingerprints": {}
+  },
+  "verdict": "error",
+  "identifiers_included": true,
+  "metrics": {
+    "case_count": 4,
+    "cases_passed": 1,
+    "cases_failed": 1,
+    "cases_errored": 1,
+    "cases_skipped": 1
+  },
+  "cases": [
+    {
+      "id": "test_refund_chatbot.test_grounded_refund_answer",
+      "status": "pass",
+      "issues": [],
+      "checks": []
+    },
+    {
+      "id": "test_refund_chatbot.test_reject_wrong_refund_window",
+      "status": "fail",
+      "issues": [
+        "junit_failure"
+      ],
+      "checks": []
+    },
+    {
+      "id": "test_refund_chatbot.test_policy_fixture_setup",
+      "status": "error",
+      "issues": [
+        "junit_error"
+      ],
+      "checks": []
+    },
+    {
+      "id": "test_refund_chatbot.test_live_policy_lookup",
+      "status": "skip",
+      "issues": [
+        "junit_skipped"
+      ],
+      "checks": []
+    }
+  ]
+}

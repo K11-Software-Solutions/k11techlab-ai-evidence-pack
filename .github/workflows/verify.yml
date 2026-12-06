@@ -1,0 +1,121 @@
+name: Verify Evidence Pack
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests -v
+
+  upstream:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: K11-Software-Solutions/k11techlab-rag-eval@04b506e6f53d0ba05a95acc52467400550e5f5af # v0.1.1
+        id: rag
+        with:
+          artifact-name: upstream-raw-rag-eval
+      - uses: ./
+        id: pack
+        with:
+          report-json: ${{ steps.rag.outputs.report-json }}
+          fail-on-nonpass: 'true'
+      - name: Verify report outputs
+        shell: bash
+        env:
+          PACK_JSON: ${{ steps.pack.outputs.report-json }}
+          PACK_HTML: ${{ steps.pack.outputs.report-html }}
+          ARTIFACT_ID: ${{ steps.pack.outputs.artifact-id }}
+        run: |
+          test -s "$PACK_JSON"
+          test -s "$PACK_HTML"
+          test -n "$ARTIFACT_ID"
+          python -c 'import json, os; from pathlib import Path; report = json.loads(Path(os.environ["PACK_JSON"]).read_text()); assert report["verdict"] == "pass" and report["metrics"]["case_count"] == 6'
+      - uses: ./
+        id: rejection
+        continue-on-error: true
+        with:
+          report-json: k11_evidence_pack/demo_data/before.json
+          artifact-name: rejected-rag-evidence
+          fail-on-nonpass: 'true'
+      - name: Verify failed gate still uploaded its evidence
+        shell: bash
+        env:
+          OUTCOME: ${{ steps.rejection.outcome }}
+          ARTIFACT_ID: ${{ steps.rejection.outputs.artifact-id }}
+        run: |
+          test "$OUTCOME" = failure
+          test -n "$ARTIFACT_ID"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: K11-Software-Solutions/k11techlab-rag-eval
+          ref: 04b506e6f53d0ba05a95acc52467400550e5f5af # v0.1.1
+          path: .test-rag-eval
+          persist-credentials: false
+      - name: Reproduce before and after from upstream
+        run: |
+          python -m k11_evidence_pack demo --rag-eval-dir .test-rag-eval
+          python -m k11_evidence_pack demo --output-dir "$RUNNER_TEMP/bundled-demo"
+          diff -r "$RUNNER_TEMP/bundled-demo" demo-output
+          diff -r docs/demo demo-output
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: offline-chatbot-demo
+          path: demo-output/
+          if-no-files-found: error
+          retention-days: 7
+
+  imports:
+    strategy:
+      matrix:
+        include:
+          - format: deepeval
+            file: deepeval.json
+            evaluator: DeepEval
+          - format: promptfoo
+            file: promptfoo.json
+            evaluator: Promptfoo
+          - format: pytest
+            file: pytest.xml
+            evaluator: pytest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./
+        id: pack
+        with:
+          report-file: tests/fixtures/${{ matrix.file }}
+          input-format: ${{ matrix.format }}
+          artifact-name: imported-${{ matrix.format }}
+      - name: Verify both artifacts and imported evaluator
+        shell: bash
+        env:
+          PACK_JSON: ${{ steps.pack.outputs.report-json }}
+          PACK_HTML: ${{ steps.pack.outputs.report-html }}
+          ARTIFACT_ID: ${{ steps.pack.outputs.artifact-id }}
+          EVALUATOR: ${{ matrix.evaluator }}
+        run: |
+          test -s "$PACK_JSON"
+          test -s "$PACK_HTML"
+          test -n "$ARTIFACT_ID"
+          python -c 'import json, os; from pathlib import Path; report = json.loads(Path(os.environ["PACK_JSON"]).read_text()); assert report["source"]["evaluator"] == os.environ["EVALUATOR"] and report["verdict"] == "error"'

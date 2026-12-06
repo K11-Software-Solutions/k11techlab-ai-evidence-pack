@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Four importers, one evidence format | K11 AI Evidence Pack</title>
+<style>
+:root{color-scheme:light;--ink:#17292c;--muted:#475a60;--line:#cddbd9;--surface:#f4f8f7;--teal:#0b6259}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{width:min(100% - 2rem,68rem);margin:0 auto;padding-bottom:2.5rem}
+header{border-bottom:2px solid var(--teal);padding:1.75rem 0 1.15rem}
+h1,h2,h3,p,dl{margin:0}h1{font-size:2rem;line-height:1.15;margin:.25rem 0 .5rem}
+h2{font-size:1.25rem;margin-bottom:.75rem}h3{font-size:1.05rem}
+.brand{font-size:.8rem;font-weight:750;text-transform:uppercase;color:var(--teal)}
+.sub,.note,dt,footer{color:var(--muted)}.note{font-size:.9rem}
+section{padding:1.4rem 0;border-bottom:1px solid var(--line)}
+a{color:var(--teal);text-underline-offset:.19em}a:focus-visible,summary:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.result{display:inline-block;font-size:.8rem;font-weight:750;text-transform:uppercase;padding:.15rem .55rem;border-radius:4px}
+.pass{color:#12552f;background:#d9f3e2}.fail{color:#852633;background:#fae4e8}.error{color:#734509;background:#fbeccf}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.7rem;margin:0}
+.metrics div{border:1px solid var(--line);border-radius:6px;padding:.65rem .8rem;min-width:0}
+.metrics dt,.source dt{font-size:.82rem}.metrics dd{font-size:1.18rem;font-weight:700;margin:0}
+.source{display:grid;grid-template-columns:minmax(8rem,1fr) 3fr;gap:.4rem .8rem}.source dd{margin:0;min-width:0}
+code{font-size:.84em;overflow-wrap:anywhere}summary{cursor:pointer;padding:.75rem 0;overflow-wrap:anywhere}
+details+details{border-top:1px solid var(--line)}.case-body{padding:0 0 .75rem 1rem}.case-body ul{margin:.4rem 0;padding-left:1.25rem}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.transcript{padding:1rem;border:1px solid var(--line);border-radius:8px;min-width:0}
+.transcript h3{margin-bottom:.65rem}.messages{display:grid;gap:.65rem;margin-bottom:.8rem}
+.message{padding:.6rem .8rem;background:var(--surface);border-left:3px solid #7ba9a3;overflow-wrap:anywhere}
+.message strong{display:block;font-size:.8rem;color:var(--teal)}
+blockquote{margin:.5rem 0 0;padding:.7rem .9rem;border-left:3px solid var(--teal);background:var(--surface)}
+footer{padding-top:1rem;font-size:.85rem}
+@media(max-width:40rem){.compare,.source{grid-template-columns:1fr}.source dd{margin-bottom:.3rem}h1{font-size:1.65rem}}
+@media print{body{font-size:12pt}main{width:100%}summary{cursor:auto}}
+
+.importer-list{padding:0;margin:0;list-style:none}
+.importer-list li{display:grid;grid-template-columns:minmax(10rem,1fr) minmax(11rem,1.45fr) minmax(10rem,.8fr);align-items:center;gap:.65rem 1rem;padding:.8rem 0}
+.importer-list li+li{border-top:1px solid var(--line)}
+.importer-list h3{margin-bottom:.12rem}.sample-links{display:flex;flex-wrap:wrap;gap:.2rem .8rem}
+.sample-links a{font-weight:650}.sample-evidence{font-size:.9rem}
+.replay-title{font-size:1.25rem;margin-bottom:.7rem}
+#rag-replay ~ .compare{margin-top:1rem}
+@media(max-width:45rem){.importer-list li{grid-template-columns:1fr}.sample-links{justify-content:flex-start}}
+</style>
+</head>
+<body><main>
+<header><p class="brand">K11 AI Evidence Pack</p><h1>Four importers, one evidence format</h1><p class="sub">Refund chatbot / Synthetic offline examples</p></header>
+<section aria-labelledby="importers"><h2 id="importers">Sample reports</h2><ul class="importer-list"><li><div><h3>K11 RAG Eval</h3><p class="note">Schema v1 JSON</p></div>
+<div class="sample-evidence"><p>Compare a contradicted answer with the grounded correction.</p>
+<p class="note">1 smoke case in each replay</p></div>
+<div class="sample-links"><a href="#rag-replay">View before and after</a></div></li><li><div><h3>DeepEval <span class="result fail">fail</span></h3><p class="note">Saved test-run JSON</p></div>
+<div class="sample-evidence"><p>Inspect a metric score against its threshold.</p><p class="note">1 passed, 1 failed</p></div>
+<div class="sample-links"><a href="deepeval/report.html" aria-label="DeepEval HTML report">HTML</a>
+<a href="deepeval/report.json" aria-label="DeepEval JSON report">JSON</a></div></li><li><div><h3>Promptfoo <span class="result fail">fail</span></h3><p class="note">Evaluation JSON v3</p></div>
+<div class="sample-evidence"><p>Inspect the assertion that rejected a chatbot answer.</p><p class="note">1 passed, 1 failed</p></div>
+<div class="sample-links"><a href="promptfoo/report.html" aria-label="Promptfoo HTML report">HTML</a>
+<a href="promptfoo/report.json" aria-label="Promptfoo JSON report">JSON</a></div></li><li><div><h3>pytest <span class="result error">error</span></h3><p class="note">JUnit XML</p></div>
+<div class="sample-evidence"><p>Compare a failed assertion, a setup error, and a skipped test.</p><p class="note">1 passed, 1 failed, 1 with errors, 1 skipped</p></div>
+<div class="sample-links"><a href="pytest/report.html" aria-label="pytest HTML report">HTML</a>
+<a href="pytest/report.json" aria-label="pytest JSON report">JSON</a></div></li></ul></section>
+<section aria-labelledby="rag-replay"><h2 id="rag-replay" class="replay-title">K11 RAG Eval: before and after</h2>
+<h3 id="policy">Source: <code>refund-policy#1</code></h3>
+<blockquote>Request a refund for an unused standard ticket within 14 calendar days of purchase. There is no refund service fee.</blockquote>
+<div class="compare"><article class="transcript">
+<h3>Before: wrong refund window <span class="result fail">fail</span></h3>
+<div class="messages">
+<p class="message"><strong>Customer</strong>How many calendar days do I have to request a refund for an unused standard ferry ticket?</p>
+<p class="message"><strong>Chatbot replay</strong>You have 30 calendar days to request a refund. There is no refund service fee.</p>
+</div>
+<p>The cited policy contradicts the 30-day claim.</p>
+<p><a href="before/report.html">View before HTML</a> &middot; <a href="before/report.json">View JSON</a></p>
+</article><article class="transcript">
+<h3>After: grounded answer <span class="result pass">pass</span></h3>
+<div class="messages">
+<p class="message"><strong>Customer</strong>How many calendar days do I have to request a refund for an unused standard ferry ticket?</p>
+<p class="message"><strong>Chatbot replay</strong>Request the refund within 14 calendar days of purchase. There is no refund service fee.</p>
+</div>
+<p>The 14-day answer matches the cited policy.</p>
+<p><a href="after/report.html">View after HTML</a> &middot; <a href="after/report.json">View JSON</a></p>
+</article></div></section>
+<footer>Synthetic examples only. No live model, API key, or network call. These reports do not measure production performance.</footer>
+</main></body></html>

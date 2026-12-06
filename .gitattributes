@@ -1,0 +1,4 @@
+k11_evidence_pack/demo_data/*.json text eol=lf
+k11_evidence_pack/demo_data/*.xml text eol=lf
+docs/demo/** text eol=lf
+docs/media/*.vtt text eol=lf

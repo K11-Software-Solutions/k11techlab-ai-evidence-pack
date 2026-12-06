@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "source": {
+    "evaluator": "DeepEval",
+    "schema_version": null,
+    "report_sha256": "cce6609c52d8871815a1818f06ef47bf04cfa971cd2c197c4678f111fe135a71",
+    "mode": "deepeval_test_run",
+    "scope": "imported_run",
+    "fingerprints": {}
+  },
+  "verdict": "fail",
+  "identifiers_included": true,
+  "metrics": {
+    "case_count": 2,
+    "cases_passed": 1,
+    "cases_failed": 1,
+    "cases_errored": 0,
+    "cases_skipped": 0
+  },
+  "cases": [
+    {
+      "id": "Refund answer matches policy",
+      "status": "pass",
+      "issues": [],
+      "checks": [
+        {
+          "id": "Exact refund window",
+          "status": "pass",
+          "score": 1.0,
+          "threshold": 1.0
+        }
+      ]
+    },
+    {
+      "id": "Refund answer exceeds policy",
+      "status": "fail",
+      "issues": [
+        "case_failed"
+      ],
+      "checks": [
+        {
+          "id": "Exact refund window",
+          "status": "fail",
+          "score": 0.0,
+          "threshold": 1.0
+        }
+      ]
+    }
+  ]
+}

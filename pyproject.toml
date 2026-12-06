@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "k11-ai-evidence-pack"
+version = "0.1.0"
+description = "Turn AI evaluations and chatbot test results into portable release evidence."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{name = "K11 Software Solutions"}]
+dependencies = []
+
+[project.scripts]
+k11-evidence-pack = "k11_evidence_pack.__main__:main"
+
+[tool.setuptools]
+packages = ["k11_evidence_pack"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+k11_evidence_pack = ["demo_data/*.json", "demo_data/*.xml"]

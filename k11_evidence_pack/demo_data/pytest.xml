@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+  <testsuite name="refund_chatbot" tests="4" failures="1" errors="1" skipped="1">
+    <testcase classname="test_refund_chatbot" name="test_grounded_refund_answer"/>
+    <testcase classname="test_refund_chatbot" name="test_reject_wrong_refund_window">
+      <failure message="Refund window did not match the synthetic policy"/>
+    </testcase>
+    <testcase classname="test_refund_chatbot" name="test_policy_fixture_setup">
+      <error message="Synthetic policy fixture was unavailable"/>
+    </testcase>
+    <testcase classname="test_refund_chatbot" name="test_live_policy_lookup">
+      <skipped type="pytest.skip" message="Live policy lookup is outside the offline demo"/>
+    </testcase>
+  </testsuite>
+</testsuites>

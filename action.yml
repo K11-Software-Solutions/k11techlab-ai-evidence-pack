@@ -1,0 +1,102 @@
+name: K11 AI Evidence Pack
+description: Render RAG Eval, DeepEval, Promptfoo, and pytest results as portable HTML and JSON evidence.
+author: K11 Software Solutions
+branding:
+  icon: file-text
+  color: green
+
+inputs:
+  report-file:
+    description: Path to the evaluation JSON or pytest JUnit XML on this runner. Set this or report-json.
+    required: false
+    default: ''
+  report-json:
+    description: Legacy input for the report path. Use report-file for new workflows.
+    required: false
+    default: ''
+  input-format:
+    description: Source format. One of auto, rag-eval, deepeval, promptfoo, pytest.
+    default: auto
+  artifact-name:
+    description: Name of the downloadable evidence artifact. Make this unique in a matrix.
+    default: k11-ai-evidence-pack
+  include-identifiers:
+    description: Include upstream case or check labels and supported identifiers. Either true or false.
+    default: 'false'
+  source-commit:
+    description: Optional user-declared full Git hash of the evaluated revision.
+    default: ''
+  fail-on-nonpass:
+    description: Propagate the evidence verdict FAIL or ERROR after rendering the report. Either true or false.
+    default: 'false'
+
+outputs:
+  report-html:
+    description: Runner path to the rendered HTML report.
+    value: ${{ steps.allocate.outputs.directory }}/report.html
+  report-json:
+    description: Runner path to the sanitized JSON evidence pack.
+    value: ${{ steps.allocate.outputs.directory }}/report.json
+  artifact-id:
+    description: GitHub Actions ID for the uploaded evidence pack.
+    value: ${{ steps.upload.outputs.artifact-id }}
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: '3.11'
+
+    - name: Allocate a private report directory
+      id: allocate
+      shell: bash
+      run: |
+        directory="$(mktemp -d "$RUNNER_TEMP/k11-evidence-pack-XXXXXX")"
+        printf 'directory=%s\n' "$directory" >> "$GITHUB_OUTPUT"
+
+    - name: Render evaluation evidence
+      shell: bash
+      env:
+        INPUT_REPORT: ${{ inputs.report-file }}
+        LEGACY_REPORT: ${{ inputs.report-json }}
+        INPUT_FORMAT: ${{ inputs.input-format }}
+        OUTPUT_DIR: ${{ steps.allocate.outputs.directory }}
+        INCLUDE_IDS: ${{ inputs.include-identifiers }}
+        SOURCE_COMMIT: ${{ inputs.source-commit }}
+        FAIL_ON_NONPASS: ${{ inputs.fail-on-nonpass }}
+      run: |
+        if [[ -n "$INPUT_REPORT" && -n "$LEGACY_REPORT" ]]; then
+          printf '%s\n' 'Set report-file or report-json, not both.' >&2
+          exit 2
+        fi
+        report=${INPUT_REPORT:-$LEGACY_REPORT}
+        if [[ -z "$report" ]]; then
+          printf '%s\n' 'Set report-file (or the legacy report-json input).' >&2
+          exit 2
+        fi
+        args=(--output-dir "$OUTPUT_DIR" --input-format "$INPUT_FORMAT")
+        if [[ -n "$SOURCE_COMMIT" ]]; then args+=(--source-commit "$SOURCE_COMMIT"); fi
+        case "$INCLUDE_IDS" in
+          true) args+=(--include-identifiers) ;;
+          false) ;;
+          *) printf '%s\n' 'include-identifiers must be true or false' >&2; exit 2 ;;
+        esac
+        case "$FAIL_ON_NONPASS" in
+          true) args+=(--fail-on-nonpass) ;;
+          false) ;;
+          *) printf '%s\n' 'fail-on-nonpass must be true or false' >&2; exit 2 ;;
+        esac
+        export PYTHONPATH="$GITHUB_ACTION_PATH"
+        python -P -B -m k11_evidence_pack build "${args[@]}" -- "$report"
+
+    - name: Upload HTML and JSON evidence
+      id: upload
+      if: ${{ !cancelled() && steps.allocate.outputs.directory != '' }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: ${{ steps.allocate.outputs.directory }}
+        if-no-files-found: warn
+        retention-days: 7

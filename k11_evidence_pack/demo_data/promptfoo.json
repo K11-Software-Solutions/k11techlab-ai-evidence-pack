@@ -1,0 +1,35 @@
+{
+  "version": 3,
+  "results": {
+    "version": 3,
+    "stats": {"successes": 1, "failures": 1, "errors": 0},
+    "results": [
+      {
+        "testIdx": 0,
+        "promptIdx": 0,
+        "success": true,
+        "failureReason": 0,
+        "score": 1,
+        "testCase": {"description": "Expected 14-day answer"},
+        "response": {"output": "14 calendar days"},
+        "gradingResult": {
+          "pass": true,
+          "componentResults": [{"pass": true, "score": 1, "assertion": {"type": "equals", "value": "14 calendar days"}}]
+        }
+      },
+      {
+        "testIdx": 1,
+        "promptIdx": 0,
+        "success": false,
+        "failureReason": 1,
+        "score": 0,
+        "testCase": {"description": "Wrong 30-day answer"},
+        "response": {"output": "30 calendar days"},
+        "gradingResult": {
+          "pass": false,
+          "componentResults": [{"pass": false, "score": 0, "assertion": {"type": "equals", "value": "14 calendar days"}}]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "source": {
+    "evaluator": "K11 RAG Eval",
+    "schema_version": 1,
+    "report_sha256": "292c33e5b957d772420e3fe73d99ba340321bee804ae54107c8e39fca53518e7",
+    "mode": "replay_regressed",
+    "scope": "single_case_smoke",
+    "fingerprints": {
+      "case_data_sha256": "91ebee72a1b275d1d1270890c2122f89434c9ac1f75f7850352e13362d7a59e0",
+      "corpus_sha256": "e0c7a8bad3902542cd56dc0390e6d11dae008c08801697390eb39a79ed7182a0",
+      "replay_sha256": "cea94b62b88c68d7a9dc49529dfb10199481923338f4aa90ee77d55f1841da94"
+    }
+  },
+  "verdict": "fail",
+  "identifiers_included": true,
+  "metrics": {
+    "case_count": 1,
+    "cases_passed": 0,
+    "claim_units": 2,
+    "supported": 1,
+    "unsupported": 0,
+    "contradicted": 1,
+    "retrieval_recall_at_3": 1.0,
+    "faithfulness": 0.5,
+    "hallucination_flag_rate": 0.5,
+    "task_completion": 0.0
+  },
+  "cases": [
+    {
+      "id": "refund-window",
+      "status": "fail",
+      "expected_outcome": "answer",
+      "actual_outcome": "answer",
+      "task_complete": false,
+      "retrieved_count": 3,
+      "missing_evidence_count": 0,
+      "issues": [
+        "contradicted_claim:1",
+        "incomplete_answer"
+      ],
+      "claims": [
+        {
+          "index": 1,
+          "verdict": "contradicted",
+          "citation_in_context": true,
+          "citation": "refund-policy#1"
+        },
+        {
+          "index": 2,
+          "verdict": "supported",
+          "citation_in_context": true,
+          "citation": "refund-policy#1"
+        }
+      ],
+      "slice": "current-policy",
+      "retrieved_ids": [
+        "refund-policy#1",
+        "refund-policy#2",
+        "north-terminal#1"
+      ],
+      "missing_evidence_ids": []
+    }
+  ]
+}

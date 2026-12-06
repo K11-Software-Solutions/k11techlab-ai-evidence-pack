@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "mode": "replay_regressed",
+  "live_requests_planned": 0,
+  "manifest": {
+    "corpus_sha256": "e0c7a8bad3902542cd56dc0390e6d11dae008c08801697390eb39a79ed7182a0",
+    "retriever": "local-bm25-top3-v1",
+    "scope": "single_case_smoke",
+    "replay_sha256": "cea94b62b88c68d7a9dc49529dfb10199481923338f4aa90ee77d55f1841da94",
+    "case_data_sha256": "91ebee72a1b275d1d1270890c2122f89434c9ac1f75f7850352e13362d7a59e0"
+  },
+  "metrics": {
+    "passed": false,
+    "case_count": 1,
+    "cases_passed": 0,
+    "retrieval_recall_at_3": 1.0,
+    "claim_units": 2,
+    "supported": 1,
+    "unsupported": 0,
+    "contradicted": 1,
+    "faithfulness": 0.5,
+    "hallucination_flag_rate": 0.5,
+    "task_completion": 0.0
+  },
+  "cases": [
+    {
+      "id": "refund-window",
+      "slice": "current-policy",
+      "retrieved_ids": [
+        "refund-policy#1",
+        "refund-policy#2",
+        "north-terminal#1"
+      ],
+      "required_evidence_missing": [],
+      "required_count": 1,
+      "expected_outcome": "answer",
+      "actual_outcome": "answer",
+      "claimed_completion": false,
+      "completion_reason": "Pre-labeled synthetic replay completion result.",
+      "task_complete": false,
+      "abstention_message": null,
+      "units": [
+        {
+          "index": 1,
+          "text": "You have 30 calendar days to request a refund.",
+          "citation": "refund-policy#1",
+          "verdict": "contradicted",
+          "judge_verdict": "contradicted",
+          "citation_in_context": true,
+          "reason": "Pre-labeled synthetic replay; not a model judgment."
+        },
+        {
+          "index": 2,
+          "text": "There is no refund service fee.",
+          "citation": "refund-policy#1",
+          "verdict": "supported",
+          "judge_verdict": "supported",
+          "citation_in_context": true,
+          "reason": "Pre-labeled synthetic replay; not a model judgment."
+        }
+      ],
+      "issues": [
+        "contradicted_claim:1",
+        "incomplete_answer"
+      ],
+      "passed": false,
+      "trace": {}
+    }
+  ]
+}

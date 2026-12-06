@@ -1,0 +1,23 @@
+{
+  "testCases": [
+    {
+      "name": "Refund answer matches policy",
+      "input": "How long do I have to request a refund?",
+      "actualOutput": "14 calendar days",
+      "success": true,
+      "metricsData": [
+        {"name": "Exact refund window", "success": true, "score": 1.0, "threshold": 1.0}
+      ]
+    },
+    {
+      "name": "Refund answer exceeds policy",
+      "input": "How long do I have to request a refund?",
+      "actualOutput": "30 calendar days",
+      "success": false,
+      "metricsData": [
+        {"name": "Exact refund window", "success": false, "score": 0.0, "threshold": 1.0}
+      ]
+    }
+  ],
+  "conversationalTestCases": []
+}

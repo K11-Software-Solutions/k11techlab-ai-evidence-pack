@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "source": {
+    "evaluator": "Promptfoo",
+    "schema_version": 3,
+    "report_sha256": "c0aed5cc4c6f9424b8e3763a7c7d675ca9b648b410493e8a167becd200bac65d",
+    "mode": "promptfoo_eval",
+    "scope": "imported_run",
+    "fingerprints": {}
+  },
+  "verdict": "fail",
+  "identifiers_included": true,
+  "metrics": {
+    "case_count": 2,
+    "cases_passed": 1,
+    "cases_failed": 1,
+    "cases_errored": 0,
+    "cases_skipped": 0
+  },
+  "cases": [
+    {
+      "id": "Expected 14-day answer",
+      "status": "pass",
+      "issues": [],
+      "checks": [
+        {
+          "id": "equals",
+          "status": "pass",
+          "score": 1
+        }
+      ],
+      "score": 1
+    },
+    {
+      "id": "Wrong 30-day answer",
+      "status": "fail",
+      "issues": [
+        "assertion_failed"
+      ],
+      "checks": [
+        {
+          "id": "equals",
+          "status": "fail",
+          "score": 0
+        }
+      ],
+      "score": 0
+    }
+  ]
+}
